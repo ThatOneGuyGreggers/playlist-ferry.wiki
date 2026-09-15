@@ -2,6 +2,8 @@
 
 ## 2026-09-14
 
+- Updated the relocated Python environment so spotDL and pip work from `Desktop/Playlist Ferry`; cleared Finder metadata and restored the moved test app's ad hoc signature. Verified the renamed Swift build, all five worker tests, and strict app signature checks. LLM: Model not disclosed.
+
 - Renamed the repository, application, and project folder to Playlist Ferry; updated project references and included the generated icon in test app bundles. LLM: Model not disclosed.
 
 - Proposed Playlist Ferry as the app name and generated mint-and-teal icon artwork, saved as PNG and native macOS ICNS assets. LLM: Model not disclosed.
