@@ -2,6 +2,8 @@
 
 ## 2026-09-14
 
+- Corrected the changelog and code review dates to September 14, 2026, as requested. LLM: Model not disclosed.
+
 - Moved project documentation to the GitHub Wiki, added page navigation, and updated README links while keeping upstream spotDL documentation intact. LLM: Model not disclosed.
 
 - Prepared the project Markdown documentation for GitHub Wiki migration, with page navigation and updated README links. Upload awaits working Wiki Git authentication. LLM: Model not disclosed.
@@ -12,7 +14,7 @@
 
 - Prepared GitHub publication with a project README, explicit spotDL and eonist HIG references, a pinned upstream submodule, and exclusions for local environments and build output. LLM: GPT-5.6 Sol (Codex).
 
-## 2025-01-15
+## 2026-09-14
 
 # Changelog
 

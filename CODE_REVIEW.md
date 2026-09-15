@@ -1,6 +1,6 @@
 # Code Review: macOS Spotify Playlist Downloader
 
-**Date:** 2025-01-15
+**Date:** 2026-09-14
 **Reviewer:** AI Assistant (nvidia/nemotron-3-ultra-550b-a55b:free from Open Router)
 **Scope:** `macos-app/` (SwiftUI + Python worker), `spotify-downloader/` (upstream reference)
 
