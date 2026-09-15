@@ -1,6 +1,6 @@
-# Native macOS Spotify playlist downloader plan
+# Playlist Ferry macOS application plan
 
-All implementation and documentation in this workspace must follow [CODING_GUIDELINES.md](https://github.com/ThatOneGuyGreggers/Spotify-PlayList-YouTube-downloader/wiki/CODING_GUIDELINES). The [project instructions](https://github.com/ThatOneGuyGreggers/Spotify-PlayList-YouTube-downloader/wiki/AGENTS) makes this an instruction for future coding work.
+All implementation and documentation in this workspace must follow [CODING_GUIDELINES.md](https://github.com/ThatOneGuyGreggers/playlist-ferry/wiki/CODING_GUIDELINES). The [project instructions](https://github.com/ThatOneGuyGreggers/playlist-ferry/wiki/AGENTS) makes this an instruction for future coding work.
 
 ## Goal
 
@@ -56,4 +56,4 @@ Choose the minimum macOS version and output formats, then prototype the Python w
 
 ## Current prototype status
 
-The source prototype lives in [`macos-app`](https://github.com/ThatOneGuyGreggers/Spotify-PlayList-YouTube-downloader/tree/main/macos-app) and targets macOS 13 or later. It has a SwiftUI playlist screen and a versioned Python worker for preview and sequential downloads. Apple-focused presets cover modern iPhone and iPad use, AAC-capable iPods, and older MP3-focused iPods with bounded codec, bitrate, channel, and sample-rate settings. The worker reports per-track success or failure. A local x86_64 debug `.app` has been built and launched; see its README for build steps. Live Spotify and YouTube integration, bundled dependencies, resume, match review, release signing, and notarization remain unverified or unfinished.
+The source prototype lives in [`macos-app`](https://github.com/ThatOneGuyGreggers/playlist-ferry/tree/main/macos-app) and targets macOS 13 or later. It has a SwiftUI playlist screen and a versioned Python worker for preview and sequential downloads. Apple-focused presets cover modern iPhone and iPad use, AAC-capable iPods, and older MP3-focused iPods with bounded codec, bitrate, channel, and sample-rate settings. The worker reports per-track success or failure. A local x86_64 debug `.app` has been built and launched; see its README for build steps. Live Spotify and YouTube integration, bundled dependencies, resume, match review, release signing, and notarization remain unverified or unfinished.

@@ -2,6 +2,10 @@
 
 ## 2026-09-14
 
+- Renamed the repository, application, and project folder to Playlist Ferry; updated project references and included the generated icon in test app bundles. LLM: Model not disclosed.
+
+- Proposed Playlist Ferry as the app name and generated mint-and-teal icon artwork, saved as PNG and native macOS ICNS assets. LLM: Model not disclosed.
+
 - Corrected the changelog and code review dates to September 14, 2026, as requested. LLM: Model not disclosed.
 
 - Moved project documentation to the GitHub Wiki, added page navigation, and updated README links while keeping upstream spotDL documentation intact. LLM: Model not disclosed.

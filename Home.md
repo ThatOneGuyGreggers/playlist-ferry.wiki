@@ -1,6 +1,6 @@
-# Spotify Playlist Downloader documentation
+# Playlist Ferry documentation
 
-Project source and setup instructions are in the [repository README](https://github.com/ThatOneGuyGreggers/Spotify-PlayList-YouTube-downloader).
+Project source and setup instructions are in the [repository README](https://github.com/ThatOneGuyGreggers/playlist-ferry).
 
 - [Project instructions](AGENTS)
 - [Coding guidelines](CODING_GUIDELINES)

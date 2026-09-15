@@ -1,4 +1,4 @@
-# Code Review: macOS Spotify Playlist Downloader
+# Code Review: macOS Playlist Ferry
 
 **Date:** 2026-09-14
 **Reviewer:** AI Assistant (nvidia/nemotron-3-ultra-550b-a55b:free from Open Router)
