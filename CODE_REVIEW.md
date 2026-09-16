@@ -12,7 +12,7 @@ The historical findings below describe the earlier prototype. The current implem
 
 The candidate includes native standalone Python, hash-locked dependencies, Deno, and source-built FFmpeg/LAME with matching sources and notices. Eight Python protocol checks, five native regressions, and four generated-audio preset checks are used in the extracted ZIP audit. The corrected Intel and Apple Silicon GitHub jobs both pass and upload candidate artifacts. Real sample AAC and MP3 downloads from the supplied playlist produced stereo 44.1 kHz audio with metadata and artwork. These samples do not establish matching accuracy or availability for all tracks.
 
-Distribution signing and notarization have an implemented packaging path but remain untested because no Developer ID identity is installed locally. Clean-Mac launch, complete-playlist behavior, and cancellation during a real download still require manual acceptance testing. Resume, per-track retry, and manual match review remain outside the current release scope. No stable 1.0.0 release has been published.
+Distribution signing and notarization have an implemented packaging path but remain untested because no Developer ID identity is installed locally. Clean-Mac launch, complete-playlist behavior, and cancellation during a real download still require manual acceptance testing. Resume, per-track retry, and manual match review remain outside the current release scope. Version 1.0.0 is being published as an ad hoc signed GitHub release at the owner’s request. Release notes document checksum verification and the macOS Privacy & Security approval step. Developer ID signing and notarization remain a future optional upgrade.
 
 ## Summary
 
