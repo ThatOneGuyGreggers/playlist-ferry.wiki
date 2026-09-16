@@ -2,6 +2,10 @@
 
 ## 2026-09-15
 
+- Verified a real first-track download from the user-supplied 69-track Spotify playlist using extracted bundled Python and media tools with an isolated home and PATH. Confirmed AAC stereo 44.1 kHz audio, title/artist/album metadata, and embedded artwork; this is a sample download, not a guarantee for every track. LLM: Model not disclosed.
+- Fixed MP3 metadata embedding when Spotify supplies no ISRC, and tested all four presets with generated local audio and artwork. Added native regressions for child-process pipe cleanup and rejecting downloads without a matching preview; reset retry progress when starting a new download. LLM: Model not disclosed.
+- Added a pinned native standalone Python runtime, hash-locked Python dependencies, checksum-verified Deno, and audio-only FFmpeg 9.0.1/LAME 3.100 built from corresponding source archives retained with notices and rebuild inputs. Upstream spotDL remains unchanged. LLM: Model not disclosed.
+- Added relocatable candidate ZIP packaging with nested signing, extraction/signature checks, architecture checks, external dependency and symlink checks, and a macOS deployment-target audit. Added repeatable protocol/native/audio checks and manually dispatched Intel/Apple Silicon GitHub builds. Stable 1.0.0 publication awaits validated distribution signing, notarization, and clean-Mac testing. LLM: Model not disclosed.
 - Audited 1.0 readiness and confirmed the packaged app still depended on the development environment; began a pinned standalone Python runtime and bundled media tools. No Developer ID signing identity is available on this Mac. LLM: Model not disclosed.
 - Fixed worker stdout isolation, strict Spotify URL validation, bounded responses and retries, stale-event ownership, operation deadlines, and cancellation of media subprocesses. Eight Python checks and three native Swift regressions pass; the supplied 69-track playlist previews outside the checkout. LLM: Model not disclosed.
 
