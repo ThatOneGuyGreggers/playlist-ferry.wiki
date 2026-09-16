@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-09-15
+
+- Audited 1.0 readiness and confirmed the packaged app still depended on the development environment; began a pinned standalone Python runtime and bundled media tools. No Developer ID signing identity is available on this Mac. LLM: Model not disclosed.
+- Fixed worker stdout isolation, strict Spotify URL validation, bounded responses and retries, stale-event ownership, operation deadlines, and cancellation of media subprocesses. Eight Python checks and three native Swift regressions pass; the supplied 69-track playlist previews outside the checkout. LLM: Model not disclosed.
+
 ## 2026-09-14
 
 - Updated the relocated Python environment so spotDL and pip work from `Desktop/Playlist Ferry`; cleared Finder metadata and restored the moved test app's ad hoc signature. Verified the renamed Swift build, all five worker tests, and strict app signature checks. LLM: Model not disclosed.
