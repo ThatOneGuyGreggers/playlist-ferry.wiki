@@ -6,6 +6,14 @@
 
 ---
 
+## Current release candidate validation
+
+The historical findings below describe the earlier prototype. The current implementation bounds protocol output, drains diagnostics, checks terminal events, prevents canceled requests from overwriting new requests, applies operation deadlines, and stops worker subprocess groups. Downloading requires a preview of the same URL.
+
+The candidate includes native standalone Python, hash-locked dependencies, Deno, and source-built FFmpeg/LAME with matching sources and notices. Eight Python protocol checks, five native regressions, and four generated-audio preset checks are used in the extracted ZIP audit. The corrected Apple Silicon GitHub job passes; the original Intel job also passes and the corrected Intel rerun is in progress. Real sample AAC and MP3 downloads from the supplied playlist produced stereo 44.1 kHz audio with metadata and artwork. These samples do not establish matching accuracy or availability for all tracks.
+
+Distribution signing and notarization have an implemented packaging path but remain untested because no Developer ID identity is installed locally. Clean-Mac launch, complete-playlist behavior, and cancellation during a real download still require manual acceptance testing. Resume, per-track retry, and manual match review remain outside the current release scope. No stable 1.0.0 release has been published.
+
 ## Summary
 
 The project is well-structured with a clean SwiftUI + Python worker architecture. The separation of concerns is good: Swift handles UI and process management, Python handles spotDL integration. The code follows the CODING_GUIDELINES.md principles reasonably well—control flow is linear, resources are managed, errors are surfaced, and there's protocol validation.
