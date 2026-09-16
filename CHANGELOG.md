@@ -2,6 +2,7 @@
 
 ## 2026-09-15
 
+- Published Playlist Ferry 1.0.0 as the latest GitHub release with verified ad hoc signed Intel and Apple Silicon ZIPs, SHA-256 sidecars, architecture guidance, first-launch instructions, validation evidence, and spotDL/eonist references. LLM: Model not disclosed.
 - Promoted the validated portable build to version 1.0.0 for ad hoc signed GitHub distribution at the owner's request. Updated Intel and Apple Silicon artifact names and documented checksum verification plus the macOS Privacy & Security “Open Anyway” flow. Developer ID signing and notarization remain available as a future optional upgrade. LLM: Model not disclosed.
 - Confirmed the corrected Apple Silicon GitHub job passes all extracted candidate checks and uploads an artifact. The corrected Intel and Apple Silicon jobs both pass. Verified a real MP3 sample download with the final source-built FFmpeg: 128 kbps, stereo 44.1 kHz, correct title/artist/album and artwork, and intact app signature after download. Updated the code review to distinguish historical prototype findings from current candidate validation. LLM: Model not disclosed.
 - Completed the full local native preparation and signed/extracted ZIP packaging pipeline. Fixed the Apple Silicon audit to inspect one architecture explicitly after universal library headers were misidentified as external dependencies. Added bounded process-group cleanup and reusable SDK caching to repeated native test compilation. LLM: Model not disclosed.
