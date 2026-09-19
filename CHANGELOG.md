@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Fixed the in-app updater's architecture validation for 2.0.3: `lipo -archs` terminates its output with a newline, which the original literal-space parser retained and then incorrectly rejected. Architecture tokens now split on all whitespace, with regressions for single-architecture and universal output. LLM: GPT-5 (Codex).
 - Prepared release 2.0.2 as a maintenance build specifically to verify the complete in-app update path from 2.0.1, with incremented semantic and bundle versions and unchanged application functionality. LLM: GPT-5 (Codex).
 - Prepared release 2.0.1 with YouTube track and playlist artwork, complete YouTube playlist-link resolution, corrected Apple Music playlist paths, and user-controlled in-app GitHub release updates for Intel and Apple Silicon. LLM: GPT-5 (Codex).
 - Added automatic launch-time and manual GitHub release checks with semantic-version comparison, architecture-specific downloads, SHA-256 and app-bundle validation, user-controlled installation, restart, and rollback if replacement fails. LLM: GPT-5 (Codex).
