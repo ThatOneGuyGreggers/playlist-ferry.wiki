@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Fixed Apple Music playlist exports to reference downloaded tracks by absolute macOS path, including tracks replaced through manual repair, so importing an `.m3u8` does not create an empty playlist when relative entries are unresolved. Added regression coverage for paths containing spaces. LLM: GPT-5 (Codex).
 - Added current empty-state and populated-preview screenshots to the repository README and documented every app setting, source control, toolbar action, track status, keyboard shortcut, and conditional manual-repair control. LLM: GPT-5 (Codex).
 - Verified the Wiki build guide against the current packaging scripts and CI workflow; corrected the local test-app prerequisite order, documented FFmpeg/FFprobe/Deno requirements, made native architecture selection explicit, and clarified generated release checksums. LLM: GPT-5 (Codex).
 - Moved the complete Get Started section, source setup, local test-app, and portable-release instructions from the repository documentation into a dedicated Wiki page and linked it from the READMEs and Wiki navigation. LLM: GPT-5 (Codex).
