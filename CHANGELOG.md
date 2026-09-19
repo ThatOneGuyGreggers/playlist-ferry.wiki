@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Prepared release 2.0.1 with YouTube track and playlist artwork, complete YouTube playlist-link resolution, corrected Apple Music playlist paths, and user-controlled in-app GitHub release updates for Intel and Apple Silicon. LLM: GPT-5 (Codex).
 - Added automatic launch-time and manual GitHub release checks with semantic-version comparison, architecture-specific downloads, SHA-256 and app-bundle validation, user-controlled installation, restart, and rollback if replacement fails. LLM: GPT-5 (Codex).
 - Expanded YouTube playlist artwork handling so accepting the prompt keeps each track's individual embedded thumbnail and also saves the playlist-level thumbnail as a separate, bounded JPEG beside the downloads. Completion events and UI feedback now report the saved artwork. LLM: GPT-5 (Codex).
 - Fixed YouTube playlist artwork extraction: flat yt-dlp playlist entries expose a `thumbnails` array rather than the singular `thumbnail` field, and signed `.jpg` URLs can return WebP bytes that conflict with spotDL's JPEG tag. Playlist Ferry now resolves artwork and uses the stable query-free JPEG endpoint. Added regression coverage for playlist, direct-video, and canonical thumbnail metadata. LLM: GPT-5 (Codex).
