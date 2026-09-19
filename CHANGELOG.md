@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Expanded YouTube playlist artwork handling so accepting the prompt keeps each track's individual embedded thumbnail and also saves the playlist-level thumbnail as a separate, bounded JPEG beside the downloads. Completion events and UI feedback now report the saved artwork. LLM: GPT-5 (Codex).
 - Fixed YouTube playlist artwork extraction: flat yt-dlp playlist entries expose a `thumbnails` array rather than the singular `thumbnail` field, and signed `.jpg` URLs can return WebP bytes that conflict with spotDL's JPEG tag. Playlist Ferry now resolves artwork and uses the stable query-free JPEG endpoint. Added regression coverage for playlist, direct-video, and canonical thumbnail metadata. LLM: GPT-5 (Codex).
 - Added a YouTube-only prompt that lets the user include or skip video thumbnails as embedded audio artwork, carried the choice through the native worker protocol, and added validation and regression coverage without changing Spotify artwork behavior. LLM: GPT-5 (Codex).
 - Verified the supplied 260-video YouTube playlist against the live worker and made `watch` links containing a `list` parameter canonicalize to the full playlist before extraction. Added the supplied URL as a regression fixture. LLM: GPT-5 (Codex).
