@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-09-19
+
+- Moved source setup, local test-app, and portable-release build instructions from the repository documentation into a dedicated Wiki page and linked it from the READMEs and Wiki navigation. LLM: GPT-5 (Codex).
+
 ## 2026-09-18
 
 - Prepared Playlist Ferry 2.0.0 with public YouTube playlist, video, Shorts, and Live URL support; exact linked-video downloads; Apple Music-compatible `.m3u8` export; 1–8 concurrent downloads; and per-track manual YouTube repair that updates the existing playlist in source order. LLM: GPT-5 (Codex).
