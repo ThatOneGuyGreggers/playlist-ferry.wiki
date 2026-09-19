@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Added a YouTube-only prompt that lets the user include or skip video thumbnails as embedded audio artwork, carried the choice through the native worker protocol, and added validation and regression coverage without changing Spotify artwork behavior. LLM: GPT-5 (Codex).
 - Verified the supplied 260-video YouTube playlist against the live worker and made `watch` links containing a `list` parameter canonicalize to the full playlist before extraction. Added the supplied URL as a regression fixture. LLM: GPT-5 (Codex).
 - Fixed Apple Music playlist exports to reference downloaded tracks by absolute macOS path, including tracks replaced through manual repair, so importing an `.m3u8` does not create an empty playlist when relative entries are unresolved. Added regression coverage for paths containing spaces. LLM: GPT-5 (Codex).
 - Added current empty-state and populated-preview screenshots to the repository README and documented every app setting, source control, toolbar action, track status, keyboard shortcut, and conditional manual-repair control. LLM: GPT-5 (Codex).
