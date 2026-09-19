@@ -4,7 +4,7 @@ All implementation and documentation in this workspace must follow [CODING_GUIDE
 
 ## Goal
 
-Build a signed, notarized macOS app that accepts a Spotify playlist URL, finds matching YouTube audio through spotDL, and saves tagged audio files to a folder the user chooses. Installing the app must not require Homebrew, Python, FFmpeg, Deno, or command-line setup.
+Build a signed, notarized macOS app that accepts Spotify playlists and direct YouTube sources, saves tagged audio files, and exports playlists for Apple Music. Installing the app must not require Homebrew, Python, FFmpeg, Deno, or command-line setup.
 
 ## Starting point
 
@@ -23,10 +23,10 @@ Bundle an arm64 and x86_64 build (or a tested universal build) of the Python run
 
 ## User flow
 
-1. Paste a public Spotify playlist URL and choose a destination through the macOS folder picker. The app remembers the folder using a security-scoped bookmark where needed.
+1. Paste a public Spotify playlist, YouTube playlist, or direct YouTube video URL and choose a destination through the macOS folder picker. The app remembers the folder using a security-scoped bookmark where needed.
 2. Preview playlist title, artwork, track count, and track list. Show unavailable or unmatched tracks before download when possible.
-3. Choose audio format and file naming pattern, then start. Show per-track matching, downloading, conversion, tagging, completed, and failed states, plus total progress and a cancel control.
-4. Let the user inspect or change a low-confidence YouTube match before downloading it. Offer retry and "reveal in Finder" for failures and completed files.
+3. Choose an audio preset, whether to create an Apple Music playlist, and 1–8 concurrent downloads, then start. Show per-track matching, downloading, conversion, tagging, completed, and failed states, plus a cancel control.
+4. For a failed automatic match, accept a direct YouTube video and retry only that track. Update the existing Apple Music playlist in source order after a successful repair.
 5. Save the playlist as a library entry. A later "check for new tracks" action uses spotDL's sync data, with deletion disabled by default and any destructive sync action requiring a clear user choice.
 
 ## Spotify access and constraints
@@ -56,4 +56,4 @@ Choose the minimum macOS version and output formats, then prototype the Python w
 
 ## Current prototype status
 
-The source prototype lives in [`macos-app`](https://github.com/ThatOneGuyGreggers/playlist-ferry/tree/main/macos-app) and targets macOS 13 or later. It has a SwiftUI playlist screen and a versioned Python worker for preview and sequential downloads. Apple-focused presets cover modern iPhone and iPad use, AAC-capable iPods, and older MP3-focused iPods with bounded codec, bitrate, channel, and sample-rate settings. The worker reports per-track success or failure. A local x86_64 debug `.app` has been built and launched; see its README for build steps. Live Spotify and YouTube integration, bundled dependencies, resume, match review, release signing, and notarization remain unverified or unfinished.
+The 2.0.0 source lives in [`macos-app`](https://github.com/ThatOneGuyGreggers/playlist-ferry/tree/main/macos-app) and targets macOS 13 or later. Its SwiftUI interface and versioned Python worker preview Spotify and YouTube sources, run 1–8 bounded concurrent downloads, report isolated track results, export Apple Music-compatible playlists, and repair failed matches with direct YouTube videos. Apple-focused presets cover modern iPhone and iPad use, AAC-capable iPods, and older MP3-focused iPods. Native Intel and Apple Silicon release workflows bundle Python, FFmpeg, FFprobe, and Deno. Persisted resume, Developer ID signing, notarization, and clean-Mac distribution checks remain future work.

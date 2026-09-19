@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-18
+
+- Prepared Playlist Ferry 2.0.0 with public YouTube playlist, video, Shorts, and Live URL support; exact linked-video downloads; Apple Music-compatible `.m3u8` export; 1–8 concurrent downloads; and per-track manual YouTube repair that updates the existing playlist in source order. LLM: GPT-5 (Codex).
+- Hardened the 2.0.0 worker with strict source and manual-match URL validation, bounded concurrency, unique YouTube row IDs, atomic playlist repair, destination-scoped playlist writes, isolated track failures, and regression coverage for the new protocol paths. LLM: GPT-5 (Codex).
+- Fixed local debug runtime discovery, virtual-environment Python symlink launches, Homebrew media-tool discovery, metadata-free app signing, and dependency audits for Python, spotDL, yt-dlp, FFmpeg, FFprobe, and Node. LLM: GPT-5 (Codex).
+- Updated repository and release metadata for 2.0.0, expanded the worker suite to 15 checks and the native process suite to six checks, and prepared Intel and Apple Silicon release-candidate workflow names. LLM: GPT-5 (Codex).
+
 ## 2026-09-15
 
 - Published Playlist Ferry 1.0.0 as the latest GitHub release with verified ad hoc signed Intel and Apple Silicon ZIPs, SHA-256 sidecars, architecture guidance, first-launch instructions, validation evidence, and spotDL/eonist references. LLM: Model not disclosed.
