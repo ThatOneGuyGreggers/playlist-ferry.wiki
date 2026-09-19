@@ -2,7 +2,7 @@
 
 ## 2026-09-19
 
-- Moved source setup, local test-app, and portable-release build instructions from the repository documentation into a dedicated Wiki page and linked it from the READMEs and Wiki navigation. LLM: GPT-5 (Codex).
+- Moved the complete Get Started section, source setup, local test-app, and portable-release instructions from the repository documentation into a dedicated Wiki page and linked it from the READMEs and Wiki navigation. LLM: GPT-5 (Codex).
 
 ## 2026-09-18
 

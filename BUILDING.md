@@ -1,10 +1,21 @@
 # Build Playlist Ferry
 
-Run these commands from the repository root unless a section says otherwise. Clone the pinned spotDL dependency before building:
+## Get the source
+
+Clone the repository with its pinned spotDL dependency:
+
+```sh
+git clone --recurse-submodules https://github.com/ThatOneGuyGreggers/playlist-ferry.git
+cd playlist-ferry
+```
+
+For an existing clone, initialize or update the dependency:
 
 ```sh
 git submodule update --init --recursive
 ```
+
+Run the remaining commands from the repository root unless a section says otherwise.
 
 ## Run from source
 
