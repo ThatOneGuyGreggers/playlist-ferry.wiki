@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Prepared release 2.0.4 with the unused-code cleanup and an incremented version/build number to provide the first in-app update target for the corrected updater in 2.0.3. LLM: GPT-5 (Codex).
 - Removed unused updater release-page state and action, unused native protocol fields, and an unused YouTube artwork-helper argument after a codebase-wide reference audit; retained compatibility and packaging paths with active callers. LLM: GPT-5 (Codex).
 - Fixed the in-app updater's architecture validation for 2.0.3: `lipo -archs` terminates its output with a newline, which the original literal-space parser retained and then incorrectly rejected. Architecture tokens now split on all whitespace, with regressions for single-architecture and universal output. LLM: GPT-5 (Codex).
 - Prepared release 2.0.2 as a maintenance build specifically to verify the complete in-app update path from 2.0.1, with incremented semantic and bundle versions and unchanged application functionality. LLM: GPT-5 (Codex).
