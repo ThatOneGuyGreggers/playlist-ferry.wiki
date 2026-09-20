@@ -1,27 +1,41 @@
-# Build Playlist Ferry
+# Build and release Playlist Ferry
 
-Playlist Ferry requires macOS 13 or later. Install Xcode or the Xcode Command Line Tools before building. The portable-release workflow also requires internet access while it downloads pinned runtime and media-tool sources.
+This guide covers source development, a local test app, portable release packages, signing, and validation. End users should follow [Quick start](QUICK_START) instead.
+
+## Requirements
+
+- macOS 13 or later.
+- Xcode or Xcode Command Line Tools.
+- Git.
+- Python 3.10–3.14 for source development.
+- Homebrew (or equivalent native installations) with FFmpeg and Deno for local downloads.
+- Internet access for dependency installation and portable-release preparation.
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for portable-release preparation.
+
+Run commands from the repository root unless a section changes directories.
 
 ## 1. Get the source
 
-Clone the repository with its pinned spotDL dependency:
+Clone the repository and its pinned spotDL submodule:
 
 ```sh
 git clone --recurse-submodules https://github.com/ThatOneGuyGreggers/playlist-ferry.git
 cd playlist-ferry
 ```
 
-For an existing clone, initialize or update the dependency:
+For an existing clone:
 
 ```sh
 git submodule update --init --recursive
 ```
 
-Run the remaining commands from the repository root unless a section says otherwise.
+Confirm the submodule is present before continuing:
+
+```sh
+test -f spotify-downloader/spotdl/__init__.py
+```
 
 ## 2. Create the development environment
-
-Install Python 3.10–3.14, then create the environment used by source runs and local test apps:
 
 ```sh
 cd macos-app
@@ -30,54 +44,108 @@ python3 -m venv .venv
 cd ..
 ```
 
-The requirements file installs the checked-out spotDL submodule and its dependencies into `macos-app/.venv`. The local test-app packager stops with an error if this environment does not exist.
+This installs the checked-out spotDL source and its dependencies into `macos-app/.venv`. The local app packager intentionally stops if this environment is missing.
 
 ## 3. Install local media tools
 
-Previewing a playlist does not need media tools, but downloading from a source build or local test app requires FFmpeg, FFprobe, and Deno. The app discovers Homebrew installations in `/usr/local/bin` on Intel Macs and `/opt/homebrew/bin` on Apple Silicon Macs. If you use Homebrew, install them with:
+Preview does not need media conversion tools. Source downloads and local test-app downloads require FFmpeg, FFprobe, and Deno:
 
 ```sh
 brew install ffmpeg deno
 ```
 
-Portable releases do not use these local copies; their preparation step builds or downloads pinned versions into the app bundle.
+The app checks `/usr/local/bin` on Intel and `/opt/homebrew/bin` on Apple Silicon. Portable releases use bundled tools instead of these Homebrew copies.
 
 ## 4. Run from source
-
-After completing steps 1–3, run from the repository root:
 
 ```sh
 swift run --package-path macos-app PlaylistFerry
 ```
 
-The Swift target uses `macos-app/.venv/bin/python` when run from the repository root, then falls back to `/usr/bin/python3`.
+Run from the repository root so the app can find `macos-app/.venv`, the worker, and the spotDL checkout.
 
-## 5. Create a local test app
+## 5. Build a local test app
 
-Complete steps 1–3 first. Then build and package the debug executable from the repository root:
+Set Xcode explicitly if the active developer directory points only to Command Line Tools:
 
 ```sh
-swift build --package-path macos-app --scratch-path /tmp/playlist-ferry-build -j 1 \
-  -Xswiftc -module-cache-path -Xswiftc /tmp/playlist-ferry-modules
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+```
+
+Build with isolated module caches:
+
+```sh
+swift build --package-path macos-app \
+  --scratch-path /tmp/playlist-ferry-build -j 1 \
+  -Xswiftc -module-cache-path \
+  -Xswiftc /tmp/playlist-ferry-modules
+```
+
+Package the native executable:
+
+```sh
 macos-app/scripts/package-test-app.sh \
-  /tmp/playlist-ferry-build/x86_64-apple-macosx/debug/PlaylistFerry
+  /tmp/playlist-ferry-build/$(uname -m)-apple-macosx/debug/PlaylistFerry
 open 'macos-app/dist/Playlist Ferry.app'
 ```
 
-Replace `x86_64` with `arm64` in the executable path when building natively on Apple Silicon. The resulting app is ad hoc signed for local testing. It includes the Swift UI, worker script, and spotDL source, but uses `macos-app/.venv` and locally installed FFmpeg, FFprobe, and Deno. It is not a portable installer or a notarized release.
+The local app is ad hoc signed and uses the repository's `.venv` and locally installed media tools. It is useful for interactive testing but is not portable, notarized, or suitable as a release asset.
 
-Worker failures appear in the app with bounded, actionable details. Full Python diagnostics are written to stderr rather than the JSON protocol.
-
-## 6. Create a portable release
-
-Build on a native Intel or Apple Silicon Mac with the Command Line Tools and `uv` installed. The preparation script installs isolated Python 3.13.15, hash-locked dependencies, the pinned spotDL source, and checksum-verified Deno. It compiles audio-only FFmpeg 9.0.1 and LAME 3.100 from verified source archives and retains their sources, build instructions, and license notices.
+If workspace metadata invalidates the local signature, clear it and sign again:
 
 ```sh
-swift build -c release --package-path macos-app --scratch-path /tmp/playlist-ferry-build -j 2
+xattr -cr 'macos-app/dist/Playlist Ferry.app'
+codesign --force --deep --sign - 'macos-app/dist/Playlist Ferry.app'
+codesign --verify --deep --strict 'macos-app/dist/Playlist Ferry.app'
+```
+
+## 6. Run local regression checks
+
+Worker protocol suite:
+
+```sh
+macos-app/.venv/bin/python -I -B macos-app/worker/test_worker.py
+```
+
+Native worker lifecycle suite:
+
+```sh
+swiftc -parse-as-library \
+  macos-app/Swift/WorkerManager.swift \
+  macos-app/Tests/WorkerManagerTests.swift \
+  -module-cache-path /tmp/playlist-ferry-modules \
+  -o /tmp/PlaylistFerryWorkerTests
+/tmp/PlaylistFerryWorkerTests
+```
+
+Updater suite:
+
+```sh
+swiftc -parse-as-library \
+  macos-app/Swift/UpdateManager.swift \
+  macos-app/Tests/UpdateManagerTests.swift \
+  -module-cache-path /tmp/playlist-ferry-modules \
+  -o /tmp/PlaylistFerryUpdateTests
+/tmp/PlaylistFerryUpdateTests
+```
+
+The extracted portable-release checker also runs all four audio presets against generated media.
+
+## 7. Prepare a portable runtime
+
+Build on the target's native architecture. Cross-compilation is not the supported release path.
+
+```sh
+swift build -c release --package-path macos-app \
+  --scratch-path /tmp/playlist-ferry-build -j 2
 python3 macos-app/scripts/prepare-release.py
 ```
 
-Pass the native release binary, the runtime directory printed by preparation, and `macos-app/.release-work/tools` to the packager. This Intel example produces and checks a 2.0.0 candidate:
+Preparation installs isolated Python 3.13.15 with hash-locked packages, downloads checksum-verified Deno, and builds audio-focused FFmpeg 9.0.1 and LAME 3.100 from verified source archives. It retains licenses, sources, and rebuild instructions used by the distribution pipeline.
+
+## 8. Package a portable release
+
+Intel example:
 
 ```sh
 python3 macos-app/scripts/package-release.py \
@@ -85,18 +153,76 @@ python3 macos-app/scripts/package-release.py \
   --runtime macos-app/.release-work/python/cpython-3.13.15-macos-x86_64-none \
   --tools macos-app/.release-work/tools \
   --arch x86_64
-python3 macos-app/scripts/check-release.py \
-  macos-app/dist/release-candidate/Playlist-Ferry-2.0.0-macos-x86_64.zip
 ```
 
-For Apple Silicon, use `arm64` for the Swift binary, `--arch`, and ZIP names and `aarch64` for the Python directory. Build and validate each candidate on its matching native architecture; cross-compilation is not supported. The packager checks architecture, external dependencies, symlinks, bundled imports, and extracted ZIP signatures, then writes a `.sha256` file beside the ZIP. The release check runs the worker protocol suite, native process-lifecycle tests, and all four audio presets with generated audio and artwork before rechecking the signature. The manually dispatched GitHub Actions workflow performs the same work on native Intel and Apple Silicon runners and uploads candidate artifacts.
+Apple Silicon uses `arm64` for the Swift binary and `--arch`, and `aarch64` in the standalone Python directory name.
 
-## 7. Signing and first launch
+The version and bundle build are defined in `macos-app/scripts/package-release.py`. Update those values, `package-test-app.sh`, the workflow artifact names, documentation, updater regression case, and changelog together before a release.
 
-Version 2.0.0 is ad hoc signed and is not notarized. On first launch, macOS may block it. Open **System Settings → Privacy & Security**, find the blocked Playlist Ferry message, choose **Open Anyway**, then confirm **Open**. Install only a ZIP from this repository and verify its SHA-256 checksum.
+The packager writes architecture-specific ZIP and `.sha256` files under `macos-app/dist/release-candidate`.
 
-For distribution signing, pass `--identity "Developer ID Application: …"` to `package-release.py` to enable the hardened runtime and scoped Python/Deno executable-memory entitlements. Add `--notary-profile <existing-keychain-profile>` to submit to Apple, staple and validate the ticket, and require a successful Gatekeeper assessment before producing the final ZIP. This path requires a Developer ID certificate and Apple account credentials. Passing an identity alone does not complete notarization.
+## 9. Validate the extracted candidate
 
-## 8. Validation scope
+Use the exact filename produced for the current version:
 
-Public playlist preview and a first-track download have been checked with a real playlist. Matching still depends on Spotify and YouTube availability, so one successful download does not guarantee that every track will be available or matched correctly.
+```sh
+python3 macos-app/scripts/check-release.py \
+  macos-app/dist/release-candidate/Playlist-Ferry-<version>-macos-<arch>.zip
+```
+
+The checker extracts the ZIP and verifies:
+
+- Bundle and nested signatures.
+- Requested Mach-O architecture.
+- macOS 13 deployment target.
+- Absence of external absolute libraries and escaping symlinks.
+- Bundled Python and dependency imports.
+- Worker protocol regressions.
+- Native process lifecycle and updater regressions.
+- Four generated-audio preset conversions and metadata/artwork output.
+
+GitHub Actions' manually dispatched **Release checks** workflow performs the same native work on Intel and Apple Silicon runners.
+
+## 10. Signing and notarization
+
+Default packages are ad hoc signed. For Developer ID signing, pass:
+
+```sh
+--identity 'Developer ID Application: Name (TEAMID)'
+```
+
+This enables hardened runtime signing and scoped executable-memory entitlements for Python and Deno. To submit to Apple, also pass an existing keychain profile:
+
+```sh
+--notary-profile profile-name
+```
+
+The packaging gate requires Apple's **Accepted** status, ticket stapling and validation, and a successful Gatekeeper assessment. A signing identity alone is not notarization. See Apple's [notarization documentation](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+
+## Release checklist
+
+1. Confirm the worktree contains only intended changes.
+2. Update semantic version, bundle build, workflow filenames, README, and Wiki changelog.
+3. Run the local build and all regression suites.
+4. Push the release-preparation commit.
+5. Dispatch **Release checks** on `main`.
+6. Require both native jobs to pass their extracted-candidate checks.
+7. Download both artifacts and verify each ZIP with its `.sha256` sidecar.
+8. Publish the tag and release notes with both ZIPs and both checksums.
+9. Confirm GitHub's `/releases/latest` API returns the new tag and exact asset names expected by the updater.
+10. Test a real update from the prior version and perform a short manual smoke test on each available architecture.
+
+## Manual acceptance checks
+
+Automated checks do not prove the complete user experience. Before calling a release stable, test:
+
+- First launch on a clean supported Mac.
+- Spotify and YouTube preview.
+- At least one real download in AAC and MP3.
+- Track and playlist artwork.
+- Apple Music import.
+- Failed-track manual repair.
+- Cancellation during an active download.
+- In-app update, restart, and reported version.
+
+Record what was actually tested. A successful sample does not guarantee that every match or external source will work.

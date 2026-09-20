@@ -1,12 +1,14 @@
 # Code Review: macOS Playlist Ferry
 
+> **Historical document:** This review describes an early prototype and is preserved for project history. Many findings were later fixed, while some proposed features remain open. Use the [current architecture](ARCHITECTURE), [security and privacy](SECURITY_AND_PRIVACY), [build guide](BUILDING), and [changelog](CHANGELOG) for the present implementation.
+
 **Date:** 2026-09-14
 **Reviewer:** AI Assistant (nvidia/nemotron-3-ultra-550b-a55b:free from Open Router)
 **Scope:** `macos-app/` (SwiftUI + Python worker), `spotify-downloader/` (upstream reference)
 
 ---
 
-## Current release candidate validation
+## Validation status at the time of this review
 
 The historical findings below describe the earlier prototype. The current implementation bounds protocol output, drains diagnostics, checks terminal events, prevents canceled requests from overwriting new requests, applies operation deadlines, and stops worker subprocess groups. Downloading requires a preview of the same URL.
 

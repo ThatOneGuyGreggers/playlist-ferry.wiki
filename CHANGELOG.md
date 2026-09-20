@@ -2,6 +2,7 @@
 
 ## 2026-09-19
 
+- Reorganized the Wiki into a polished reader-first knowledge base with quick-start and detailed usage instructions, troubleshooting, FAQ, architecture, security/privacy, primary dependency references, an AI usage disclosure, modern build/release guidance, grouped navigation, and clear labels on historical material. LLM: GPT-5 (Codex).
 - Prepared release 2.0.4 with the unused-code cleanup and an incremented version/build number to provide the first in-app update target for the corrected updater in 2.0.3. LLM: GPT-5 (Codex).
 - Removed unused updater release-page state and action, unused native protocol fields, and an unused YouTube artwork-helper argument after a codebase-wide reference audit; retained compatibility and packaging paths with active callers. LLM: GPT-5 (Codex).
 - Fixed the in-app updater's architecture validation for 2.0.3: `lipo -archs` terminates its output with a newline, which the original literal-space parser retained and then incorrectly rejected. Architecture tokens now split on all whitespace, with regressions for single-architecture and universal output. LLM: GPT-5 (Codex).
@@ -57,12 +58,6 @@
 - Added the GitHub destination to the clone instructions and prepared the source for upload to the private repository. LLM: GPT-5.6 Sol (Codex).
 
 - Prepared GitHub publication with a project README, explicit spotDL and eonist HIG references, a pinned upstream submodule, and exclusions for local environments and build output. LLM: GPT-5.6 Sol (Codex).
-
-## 2026-09-14
-
-# Changelog
-
-## 2026-09-14
 
 - Updated the test-app packaging script to clear Finder metadata before code signing, preventing local launches from leaving a bundle that fails strict signature verification. LLM: GPT-5 (Codex).
 - Confirmed the repaired worker uses spotDL 4.5.2 from the cloned checkout, loads current public Spotify playlist metadata, and reports actionable failures in the native interface. LLM: GPT-5 (Codex).

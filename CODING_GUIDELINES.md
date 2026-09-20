@@ -1,3 +1,5 @@
+# Coding guidelines
+
 Write code with the discipline of Gerard Holzmann and document it with the clarity of George Orwell.
 
 ## Core Principles

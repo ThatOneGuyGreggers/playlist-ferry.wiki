@@ -1,6 +1,8 @@
 # Playlist Ferry macOS application plan
 
-All implementation and documentation in this workspace must follow [CODING_GUIDELINES.md](https://github.com/ThatOneGuyGreggers/playlist-ferry/wiki/CODING_GUIDELINES). The [project instructions](https://github.com/ThatOneGuyGreggers/playlist-ferry/wiki/AGENTS) makes this an instruction for future coding work.
+> **Living roadmap:** The early design and milestones are retained below for context. Several items are now implemented. For current behavior, use the [user guide](USER_GUIDE), [architecture](ARCHITECTURE), and [changelog](CHANGELOG).
+
+All implementation and documentation in this workspace must follow [CODING_GUIDELINES.md](https://github.com/ThatOneGuyGreggers/playlist-ferry/wiki/CODING_GUIDELINES). The [project instructions](https://github.com/ThatOneGuyGreggers/playlist-ferry/wiki/AGENTS) make this a requirement for future coding work.
 
 ## Goal
 
@@ -54,6 +56,6 @@ Downloading must be limited to material the user is authorized to save and must 
 
 Choose the minimum macOS version and output formats, then prototype the Python worker against the cloned revision. For the first release, use public playlist URLs, MP3 and M4A output, manual sync, and no account login. Expand scope only after the packaged end-to-end path works reliably.
 
-## Current prototype status
+## Current implementation status
 
-The 2.0.0 source lives in [`macos-app`](https://github.com/ThatOneGuyGreggers/playlist-ferry/tree/main/macos-app) and targets macOS 13 or later. Its SwiftUI interface and versioned Python worker preview Spotify and YouTube sources, run 1–8 bounded concurrent downloads, report isolated track results, export Apple Music-compatible playlists, and repair failed matches with direct YouTube videos. Apple-focused presets cover modern iPhone and iPad use, AAC-capable iPods, and older MP3-focused iPods. Native Intel and Apple Silicon release workflows bundle Python, FFmpeg, FFprobe, and Deno. Persisted resume, Developer ID signing, notarization, and clean-Mac distribution checks remain future work.
+The current source lives in [`macos-app`](https://github.com/ThatOneGuyGreggers/playlist-ferry/tree/main/macos-app) and targets macOS 13 or later. Its SwiftUI interface and versioned Python worker preview Spotify and YouTube sources, run 1–8 bounded concurrent downloads, report isolated track results, export Apple Music-compatible playlists, repair failed matches with direct YouTube videos, handle track and playlist artwork, and offer verified GitHub release updates. Apple-focused presets cover modern iPhone and iPad use, AAC-capable iPods, and older MP3-focused iPods. Native Intel and Apple Silicon release workflows bundle Python, FFmpeg, FFprobe, and Deno. Persisted resume, Developer ID signing, notarization, and clean-Mac distribution checks remain future work.
