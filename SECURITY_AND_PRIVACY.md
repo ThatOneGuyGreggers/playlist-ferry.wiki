@@ -44,7 +44,7 @@ The packaging code supports Developer ID signing and notarization parameters, bu
 
 ## Responsible use
 
-Playlist Ferry is a tool, not a content license. Users are responsible for copyright, contractual terms, and local law. The app does not bypass private-source authentication or digital-rights controls. Do not use it to obtain material you are not authorized to save.
+Playlist Ferry is a tool, not a content license. Users are responsible for copyright, contractual terms, and local law. The app does not bypass private-source authentication or digital-rights controls.
 
 ## Reporting a security concern
 
