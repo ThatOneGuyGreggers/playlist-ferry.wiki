@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Updated the FAQ failure-isolation description to match the independent item/source queue in 2.1.0. LLM: Model not disclosed.
+
 - Preserved the quick-start installation anchor used by the Home and FAQ pages after updating the 2.1.0 guide. LLM: Model not disclosed.
 
 - Prepared 2.1.0 with MP4/MKV video downloads, H.264 copy and H.265 conversion with software fallback, inline transfer/encoding progress, individual and global pause/resume, Finder actions, and a multi-link queue with per-source settings snapshots. Updated the release version/build and native Intel/Apple Silicon validation workflow. LLM: Model not disclosed.

@@ -26,7 +26,7 @@ It is a device-oriented output option, not a promise of improved source quality.
 
 ## Can one failed track stop my playlist?
 
-Ordinarily, no. Track failures are isolated and the rest of the queue continues. A job-level runtime, protocol, or destination error can stop the complete operation.
+Ordinarily, no. Item and source failures are isolated, and unaffected queue entries continue. A failed source can be added again; a failed or canceled item has Retry Download. Cancel All stops the queue deliberately.
 
 ## Can I choose a different YouTube match?
 
