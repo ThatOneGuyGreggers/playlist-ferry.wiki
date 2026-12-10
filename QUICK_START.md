@@ -2,7 +2,7 @@
 
 Install the app, select audio or video, and keep adding links to one download queue. See the [User guide](USER_GUIDE) for all controls.
 
-## Install
+## Install Playlist Ferry
 
 1. Open the [latest release](https://github.com/ThatOneGuyGreggers/playlist-ferry/releases/latest).
 2. Choose the ZIP for your Mac: `arm64` for Apple Silicon (M-series) or `x86_64` for Intel. **Apple menu → About This Mac** identifies your chip/processor.
