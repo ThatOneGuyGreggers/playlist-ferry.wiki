@@ -21,11 +21,13 @@ The project also records how these principles are applied in [UI design guidance
 | --- | --- | --- |
 | spotDL | Spotify metadata, YouTube matching, downloads, tagging, and artwork | [Source](https://github.com/spotdl/spotify-downloader) · [Documentation](https://spotdl.readthedocs.io/en/latest/) |
 | yt-dlp | YouTube playlist/video extraction and media retrieval beneath the Python stack | [Official repository and README](https://github.com/yt-dlp/yt-dlp) |
-| FFmpeg and FFprobe | Audio conversion and media inspection | [FFmpeg documentation](https://ffmpeg.org/documentation.html) |
+| FFmpeg and FFprobe | Audio/video conversion, stream merging, and media inspection | [FFmpeg documentation](https://ffmpeg.org/documentation.html) |
+| Kvazaar | Bundled software HEVC encoder fallback | [Official repository](https://github.com/ultravideo/kvazaar) |
+| pkgconf | Build-time library discovery for the isolated media-tool build | [Project](https://www.pkgconf.org/) |
 | Deno | JavaScript runtime used by yt-dlp's YouTube extraction support | [Deno runtime documentation](https://docs.deno.com/runtime/) |
 | python-build-standalone | Relocatable CPython runtime used in portable builds | [Official repository](https://github.com/astral-sh/python-build-standalone) |
 
-The repository pins the spotDL submodule to commit `cd4a4203f5b12bd6dbbdf22d7674807858d35e05` and uses hash-locked Python dependencies for release preparation. Tool manifests in `macos-app/tools-arm64.json` and `macos-app/tools-x86_64.json` record media-tool source URLs and checksums.
+The repository pins the spotDL submodule to commit `cd4a4203f5b12bd6dbbdf22d7674807858d35e05` and uses hash-locked Python dependencies for release preparation. Tool manifests in `macos-app/tools-arm64.json` and `macos-app/tools-x86_64.json` record the Deno URLs and checksums; `scripts/build-media-tools.py` pins FFmpeg, LAME, Kvazaar, and pkgconf source URLs and hashes.
 
 ## Release tooling
 
@@ -40,7 +42,7 @@ Playlist Ferry's original source is distributed under the repository's MIT licen
 - Python dependency lock data and installed license material.
 - Tool manifest.
 - FFmpeg, Deno, and related notices.
-- FFmpeg/LAME corresponding sources and build instructions used by this distribution pipeline.
+- FFmpeg/LAME/Kvazaar/pkgconf corresponding sources and build instructions used by this distribution pipeline.
 
 Maintainers must review dependency licenses whenever versions, build options, or bundled components change. FFmpeg licensing can depend on compilation options; the existence of a notice file is not, by itself, a complete compliance review.
 

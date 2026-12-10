@@ -1,6 +1,6 @@
 # Playlist Ferry knowledge base
 
-Playlist Ferry is a macOS app for turning public Spotify playlists, YouTube playlists, and individual YouTube videos into tagged audio files. It can also create an ordered playlist that Apple Music can import.
+Playlist Ferry is a macOS app for queuing public Spotify playlists and YouTube links for audio or video downloads. It includes per-item pause/resume, inline progress, H.264 and H.265 video options, Finder actions, and ordered audio playlists that Music can import.
 
 The source code and issue tracker live in the [Playlist Ferry repository](https://github.com/ThatOneGuyGreggers/playlist-ferry).
 
@@ -21,7 +21,7 @@ If you are here to use the app, start with the [quick start](QUICK_START). The [
 
 ## Current release
 
-The current release line supports macOS 13 or later on Intel and Apple Silicon. Release ZIPs contain the Python runtime, FFmpeg, FFprobe, Deno, the Python worker, and pinned Python packages. Users do not need Homebrew or a separate Python installation.
+Version 2.1.0 supports macOS 13 or later on Intel and Apple Silicon. Release ZIPs contain the Python runtime, FFmpeg, FFprobe, Deno, the Python worker, and pinned Python packages. Users do not need Homebrew or a separate Python installation.
 
 Download releases from the [GitHub Releases page](https://github.com/ThatOneGuyGreggers/playlist-ferry/releases/latest). Builds are currently ad hoc signed rather than Apple-notarized; read [Installing Playlist Ferry](QUICK_START#install-playlist-ferry) before the first launch.
 
@@ -33,4 +33,4 @@ Only download material you are allowed to save. Playlist Ferry does not bypass a
 
 ## Project status
 
-The core download, artwork, Apple Music export, manual repair, and in-app update workflows are implemented. Developer ID signing, Apple notarization, resumable jobs, and clean-Mac acceptance testing remain areas for future work. See the [development plan](MACOS_APP_PLAN) for the longer-term direction and the [changelog](CHANGELOG) for completed work.
+Audio/video downloads, multi-link queuing, individual/global pause, artwork, Apple Music export, manual repair, and in-app updates are implemented. The queue is in memory, while matching partial files normally resume on retry. Persistent job history, Developer ID signing, Apple notarization, and clean-Mac acceptance testing remain areas for future work. See the [development plan](MACOS_APP_PLAN) for the longer-term direction and the [changelog](CHANGELOG) for completed work.

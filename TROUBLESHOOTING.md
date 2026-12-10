@@ -112,3 +112,22 @@ Open an issue in the [GitHub repository](https://github.com/ThatOneGuyGreggers/p
 - Steps that reproduce the problem.
 
 Do not post authentication tokens, cookies, private playlist links, or personal filesystem paths you do not want public.
+
+
+## A long video looks stuck
+
+Check the inline stage and byte count. Video and audio streams have separate percentages; merging and HEVC encoding follow transfer. ETA excludes those later stages. A delayed-update notice after 30 seconds does not prove the process is hung. Downloads can continue beyond four hours while reporting activity; 15 minutes without activity triggers the watchdog. A paused worker suspends that watchdog.
+
+The app sets no bandwidth cap. A multi-gigabyte source can take hours on a slow link: 3.78 GB of video alone takes about 3.5 hours at 300 KB/s. Compare another download on the Mac before blaming the hotspot or downloader; YouTube/CDN routing and carrier treatment of video traffic can differ. Increasing Concurrent downloads helps independent items, not one progressive video stream.
+
+## An item stays Queued to resume
+
+Another item is using its active slot. Wait for a slot or raise the global concurrency limit within 1–8. Identical output targets also wait while another worker owns that file, including a paused owner. A capacity notice appears at 16 live workers; resume or cancel paused items to free resources.
+
+## H.265 conversion is slow or fails
+
+HEVC conversion runs after downloading and can be CPU-intensive when hardware encoding is unavailable. The bundled software fallback handles Macs where the hardware encoder fails. Choose H.264 to copy the compatible source without re-encoding. Conversion failures retain the downloaded source for retry; completed HEVC files are not re-encoded on retry. Check free space for both the source and temporary converted output.
+
+## A paused download fails after a long pause
+
+The source connection or signed URL may have expired. Use Retry Download with the same source, preset, and folder to refresh extraction and normally resume its partial file. Keep the app open to retain the queue. Restarting or updating clears the in-memory queue; completed and partial files remain.

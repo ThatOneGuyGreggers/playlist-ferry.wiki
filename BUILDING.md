@@ -89,7 +89,7 @@ macos-app/scripts/package-test-app.sh \
 open 'macos-app/dist/Playlist Ferry.app'
 ```
 
-The local app is ad hoc signed and uses the repository's `.venv` and locally installed media tools. It is useful for interactive testing but is not portable, notarized, or suitable as a release asset.
+The local app is ad hoc signed and uses the repository's `.venv`. It copies prepared media tools when available, otherwise discovers locally installed tools. It is useful for interactive testing but is not portable, notarized, or suitable as a release asset.
 
 If workspace metadata invalidates the local signature, clear it and sign again:
 
@@ -118,6 +118,18 @@ swiftc -parse-as-library \
 /tmp/PlaylistFerryWorkerTests
 ```
 
+Queue scheduler suite:
+
+```sh
+swiftc -parse-as-library \
+  macos-app/Swift/WorkerManager.swift \
+  macos-app/Swift/DownloadQueue.swift \
+  macos-app/Tests/DownloadQueueTests.swift \
+  -module-cache-path /tmp/playlist-ferry-modules \
+  -o /tmp/PlaylistFerryQueueTests
+/tmp/PlaylistFerryQueueTests
+```
+
 Updater suite:
 
 ```sh
@@ -129,7 +141,7 @@ swiftc -parse-as-library \
 /tmp/PlaylistFerryUpdateTests
 ```
 
-The extracted portable-release checker also runs all four audio presets against generated media.
+The extracted portable-release checker runs all four audio presets and five video presets against local media, including HEVC conversion and the snapshot-based item protocol. It also runs the queue scheduler tests. CMake 3.25 or later is required to build Kvazaar.
 
 ## 7. Prepare a portable runtime
 
@@ -141,7 +153,7 @@ swift build -c release --package-path macos-app \
 python3 macos-app/scripts/prepare-release.py
 ```
 
-Preparation installs isolated Python 3.13.15 with hash-locked packages, downloads checksum-verified Deno, and builds audio-focused FFmpeg 9.0.1 and LAME 3.100 from verified source archives. It retains licenses, sources, and rebuild instructions used by the distribution pipeline.
+Preparation installs isolated Python 3.13.15 with hash-locked packages, downloads checksum-verified Deno, and builds FFmpeg 9.0.1, LAME 3.100, Kvazaar 2.3.2, and build-time pkgconf 2.5.1 from pinned, verified source archives. FFmpeg includes MKV output, H.264 decoding, hardware HEVC encoding, and a software HEVC fallback. It retains licenses, sources, and rebuild instructions used by the distribution pipeline.
 
 ## 8. Package a portable release
 
@@ -178,8 +190,9 @@ The checker extracts the ZIP and verifies:
 - Absence of external absolute libraries and escaping symlinks.
 - Bundled Python and dependency imports.
 - Worker protocol regressions.
-- Native process lifecycle and updater regressions.
+- Native process lifecycle, multi-link queue scheduler, and updater regressions.
 - Four generated-audio preset conversions and metadata/artwork output.
+- Five video presets, resolution/codec selection, HEVC audio preservation, and the queued-item download protocol.
 
 GitHub Actions' manually dispatched **Release checks** workflow performs the same native work on Intel and Apple Silicon runners.
 

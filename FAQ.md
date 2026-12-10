@@ -47,3 +47,16 @@ Yes. AI tools contributed code, tests, documentation, diagnosis, and release wor
 ## Is downloading permitted?
 
 That depends on the material, your rights, local law, and the applicable service terms. Playlist Ferry does not grant rights to content. Use it only for material you are authorized to save.
+
+
+## Can I download video files?
+
+Yes. YouTube sources support MP4 up to 720p/1080p, H.264 copying or H.265/HEVC conversion, and best-available MKV. Spotify sources support audio matching. HEVC conversion does not reduce network traffic and may change quality or file size.
+
+## Can I pause one item and add more links?
+
+Yes. Right-click a queue row for Pause Download or Resume Download. Pausing frees a slot for another waiting item. Add to Queue accepts more links while existing downloads run; each link keeps its captured format and destination. Pause All and Resume All control the whole queue.
+
+## Does the queue survive restart?
+
+No. It is in memory. Keep the app open to retain queued links and suspended jobs. Matching partial files normally resume when the same source, preset, and destination are queued again, but very long pauses can require a retry because source URLs expire.

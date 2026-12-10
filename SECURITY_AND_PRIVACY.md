@@ -28,11 +28,11 @@ Playlist Ferry does not currently persist a job history or destination bookmark.
 
 ## Input and resource limits
 
-The app validates HTTPS source hosts and source shapes, rejects credentials and custom ports, limits URLs and requests, bounds worker output, caps playlists at 1,000 tracks, and restricts concurrency to 1–8. These controls reduce accidental resource exhaustion and malformed-input risk; they are not a substitute for operating-system isolation.
+The app validates HTTPS source hosts and source shapes, rejects credentials and custom ports, limits URLs and requests, bounds worker output, caps sources at 1,000 items, bounds the queue at 100 source groups and 10,000 visible items, and restricts active concurrency to 1–8. At most 16 item workers may remain active/paused. Identical output targets are serialized, including paused file owners. These controls reduce accidental resource exhaustion and malformed-input risk; they are not a substitute for operating-system isolation.
 
 ## Release verification
 
-Release packaging audits native architectures, external library paths, escaping symlinks, minimum macOS versions, nested code signatures, extracted ZIP integrity, bundled Python imports, worker behavior, and audio presets.
+Release packaging audits native architectures, external library paths, escaping symlinks, minimum macOS versions, nested code signatures, extracted ZIP integrity, bundled Python imports, worker behavior, item/queue lifecycle, and audio/video presets.
 
 The in-app updater verifies SHA-256, bundle identity, signature integrity, and architecture before replacement. The checksum and ZIP are published through the same GitHub release account, so this protects well against corruption and mismatched files but is not an independent signature authority.
 

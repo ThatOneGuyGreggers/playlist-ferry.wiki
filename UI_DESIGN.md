@@ -17,3 +17,8 @@ The app's interface follows the Apple Human Interface Guidelines summary in [eon
 The settings sidebar contains the destination, Apple audio preset, concurrency, playlist export, supported-source summary, and update control. The detail area contains the Spotify or YouTube URL, operation feedback, playlist identity, primary download action, and track list. Failed rows reveal manual repair only when needed. Empty content uses a quiet instructional state rather than disabled controls or sample data.
 
 Future UI changes should preserve this hierarchy unless usability testing supports a change. Test keyboard navigation, VoiceOver labels, light and dark appearances, reduced motion, long playlist and artist names, and the minimum supported window size before release.
+
+
+## Queue and video controls in 2.1.0
+
+Keep the editable source input available while queue items run. Source settings are captured at enqueue time and shown in each row, so later sidebar changes do not silently affect earlier items. Preview remains optional for direct queue additions. Keep global queue controls above the list and individual Pause/Resume/Cancel/Finder actions in the row context menu. Show transfer, merge, and HEVC stages inline without claiming a whole-job percentage from a single stream. Keep paused progress visible and label capacity/slot waits explicitly. LLM: Model not disclosed.

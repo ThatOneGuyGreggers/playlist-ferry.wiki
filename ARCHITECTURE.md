@@ -1,66 +1,58 @@
 # Architecture
 
-Playlist Ferry separates the native interface from the download engine. This keeps macOS UI and process management in Swift while reusing spotDL's Python download pipeline.
+Playlist Ferry 2.1.0 keeps native UI, scheduling, and process control in Swift and media extraction/conversion in isolated Python workers.
 
 ```mermaid
 flowchart LR
-    U[User] --> S[SwiftUI app]
-    S -->|one JSON request on stdin| W[Python worker]
-    W -->|newline-delimited JSON events on stdout| S
-    W --> M[spotDL and yt-dlp]
-    M --> P[Spotify metadata]
-    M --> Y[YouTube media]
-    W --> F[FFmpeg and FFprobe]
-    W --> D[Deno JavaScript runtime]
-    W --> O[Audio, M3U8, artwork]
+    U[User and links] --> S[SwiftUI settings and previews]
+    S --> Q[DownloadQueue coordinator]
+    Q --> P[Sequential source preview workers]
+    P --> Q
+    Q --> W1[Item worker process group]
+    Q --> W2[Item worker process group]
+    W1 --> M[spotDL and yt-dlp]
+    W2 --> M
+    M --> E[Spotify metadata and YouTube media]
+    W1 --> F[FFmpeg and FFprobe]
+    W2 --> F
+    Q --> O[Ordered M3U8 and requested playlist artwork]
     S --> G[GitHub Releases updater]
 ```
 
-## Native app
+## Native responsibilities
 
-The SwiftUI target owns:
+`ContentView` owns source input, settings, folder selection, previews, queue rows, and user feedback. `DownloadQueue` snapshots settings for each source, loads link metadata in arrival order, schedules independent items, manages individual/global pause and cancel, and finalizes per-source audio exports.
 
-- Source input, settings, track list, and user feedback.
-- Folder selection and keyboard controls.
-- Launching and canceling the worker process.
-- Bounded protocol and diagnostic buffers.
-- Per-operation deadlines and stale-process protection.
-- GitHub release checks, download validation, replacement, rollback, and restart.
+`WorkerManager` provides the reusable transport: one JSON request to one Python process, bounded stdout/stderr handling, terminal-event checks, stale-process protection, deadlines, and process-group lifecycle. Every item worker owns its conversion children. Pausing one worker group leaves others active. A paused item releases an active scheduling slot, while retaining a live process and its partial-file ownership.
 
-The app sends one request to one worker process. This avoids shared mutable state between jobs. Cancellation terminates the worker's process group so FFmpeg and Deno children do not remain behind.
+The queue protects identical output targets from concurrent writes, including paused owners. Failures are isolated by source/item. Jobs retain UUID identity separately from upstream song/video IDs, so duplicate source links do not share UI state. Resumed items obey the global concurrency limit.
 
 ## Worker protocol
 
-The worker reads one UTF-8 JSON object followed by a newline. Requests use protocol `version: 1` and one action:
+Requests use protocol `version: 1`:
 
-- `preview` loads source metadata and track rows.
-- `download` processes the previewed list with bounded concurrency.
-- `retry_track` replaces one failed row with a direct YouTube video.
+- `preview` resolves a public source and returns metadata and track snapshots.
+- `download_item` receives a validated Song snapshot and downloads one queued item without resolving the whole playlist again. It accepts an optional direct manual YouTube URL.
+- `download` and `retry_track` retain the earlier full-source/manual-repair library interfaces.
 
-Worker stdout is reserved for newline-delimited JSON events. Diagnostics go to stderr so third-party progress output cannot corrupt the protocol. Event types are `playlist`, `track_started`, `track_complete`, `track_failed`, `complete`, and `error`.
+Stdout contains newline-delimited JSON; diagnostics use stderr. Events include `playlist`, `track_started`, `track_progress`, `track_complete`, `track_failed`, `complete`, and `error`. Progress carries the stage, optional fractional completion, byte/speed/ETA estimates, and current file path. Same-stage updates are throttled per item; event emission is synchronized across threads.
 
-Important bounds include a 16 KiB request, 4 MiB event/line buffer, 1,000 tracks, 1–8 concurrent downloads, a two-minute preview deadline, and a four-hour download deadline.
+Bounds include a 16 KiB request, 4 MiB event/line, 1,000 items per source, 100 source groups, 10,000 visible queue rows, 1–8 active item workers, and 16 live active/paused item workers. Preview has a two-minute deadline. Item downloads have a 15-minute inactivity watchdog; activity renews it, and pause suspends it.
 
-## Media pipeline
+## Media and exports
 
-For Spotify sources, spotDL resolves metadata and searches for matching YouTube audio. For YouTube sources, yt-dlp resolves the exact video entries. FFmpeg converts audio to the selected preset, FFprobe supports media inspection, and spotDL writes supported tags and artwork.
+Spotify supplies metadata and spotDL matches YouTube audio. YouTube links resolve exact media. Audio uses the existing AAC/MP3 presets and supported metadata/artwork. Video supports compatible H.264/AAC MP4 or best-available MKV. Optional HEVC MP4 conversion tries VideoToolbox and then bundled Kvazaar, copies audio, verifies output, and atomically replaces the retained source. Deno supports yt-dlp's JavaScript extraction.
 
-Full-download successes are collected in source order before an Apple Music playlist is written. A one-track retry atomically replaces or inserts that position in the existing playlist.
+The native coordinator collects successful audio item paths in source order, writes an absolute-path UTF-8 M3U8 when the group finishes, and updates the same file after repairs. Completed records survive Clear Finished while a failed sibling still needs repair. Requested playlist artwork is fetched with HTTPS, a bounded size, and JPEG validation. Existing export names are preserved by choosing an unused filename for each new source group.
+
+## Session and pause model
+
+Individual pause/resume sends `SIGSTOP`/`SIGCONT` to that worker group, including FFmpeg. Global pause holds current/waiting items and future additions; Resume All schedules paused items subject to slot/file ownership constraints. Cancel and application termination continue suspended groups before terminating them. The queue is in memory, not persisted across restart. Matching partial files normally resume on retry, but an expired source URL can require fresh extraction.
 
 ## Portable release layout
 
-Each release app contains:
+Each app contains the native executable, worker, standalone Python and hash-locked packages, FFmpeg/FFprobe/Deno, licenses, tool metadata, and retained media-tool source archives and rebuild instructions. CMake builds the software HEVC library and isolated pkgconf supports build-time discovery. Native Intel and Apple Silicon release checks run on matching GitHub-hosted macOS runners.
 
-- Native `PlaylistFerry` executable.
-- Python worker script.
-- Standalone Python runtime and hash-locked packages.
-- FFmpeg, FFprobe, and Deno executables.
-- License notices, dependency lock data, tool manifest, and rebuild sources/instructions where required.
+## Updates
 
-Intel and Apple Silicon releases are built and tested separately on matching GitHub-hosted macOS runners.
-
-## Update design
-
-The updater reads the repository's latest release metadata, compares numeric semantic versions, and selects an architecture-specific ZIP. It verifies the published SHA-256 sidecar, bundle identifier, signature integrity, and executable architecture. Replacement occurs only after validation. The previous app remains as a temporary backup until the installed replacement passes signature verification.
-
-See [Security and privacy](SECURITY_AND_PRIVACY) for the trust limitations of ad hoc signing.
+The updater reads latest-release metadata, compares semantic versions, selects the matching architecture ZIP, and verifies HTTPS URLs, SHA-256, bundle identity, signature integrity, and executable architecture. The previous app is backed up and restored if replacement validation fails. Finish or cancel the queue before installing; restart clears the in-memory session. See [Security and privacy](SECURITY_AND_PRIVACY) for ad hoc signing limitations.
